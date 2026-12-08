@@ -1462,7 +1462,7 @@
       selectedDrugs = [top];
     }
 
-    const EN_WORDS = {};
+    const EN_WORDS = JSON.parse(localStorage.getItem('bp_en_words_v1') || '{}');
     const en = (s) => EN_WORDS[s] || s;
     let dvDays = 30, dvHist = 30;
     function recentDays(n) {
@@ -1832,6 +1832,10 @@
               }
             });
 
+            if (parsed.enWords) {
+              Object.assign(EN_WORDS, parsed.enWords);
+              localStorage.setItem('bp_en_words_v1', JSON.stringify(EN_WORDS));
+            }
             if (Array.isArray(parsed.presets)) {
               parsed.presets.forEach((p) => {
                 if (!drugPresets.includes(p)) drugPresets.push(p);
@@ -1853,5 +1857,8 @@
       });
     });
   </script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker.register('sw.js');
+</script>
 </body>
 </html>
