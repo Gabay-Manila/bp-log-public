@@ -108,6 +108,7 @@
         </div>
         <p class="text-xs sm:text-sm text-mutedInk mt-0.5">毎日の測定と服薬管理</p>
       </div>
+      <button type="button" id="btn-lang" class="px-4 py-3 min-h-12 rounded-xl border border-borderWarm bg-white font-bold text-sm">English</button>
       <button type="button" id="btn-doctor" class="px-4 py-3 min-h-12 rounded-xl border border-borderWarm font-bold text-sm bg-sumi text-cream text-base">🩺 先生に見せる</button>
       <div id="latest-summary-box" class="bg-cream border border-borderWarm rounded-xl px-3.5 py-2 text-xs sm:text-sm flex items-center gap-2 self-start sm:self-auto">
         <span class="text-mutedInk font-medium">最新記録:</span>
@@ -1065,7 +1066,7 @@
         ctx.fillStyle = '#5c635f';
         ctx.font = 'bold 15px "Zen Kaku Gothic New", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(doc ? 'No data' : '該当する期間のデータがありません', W / 2, H / 2);
+        ctx.fillText(doc || localStorage.getItem('bp_lang_v1') === 'en' ? 'No data' : '該当する期間のデータがありません', W / 2, H / 2);
         chartPointCoords = [];
         return;
       }
@@ -1857,6 +1858,74 @@
       });
     });
   </script>
+<script>
+(function () {
+  const D = {"確認": "Confirm", "キャンセル": "Cancel", "実行する": "OK", "血圧・服薬記録帳": "Blood Pressure & Medication Log", "毎日の測定と服薬管理": "Daily readings and medication", "🩺 先生に見せる": "🩺 Show to doctor", "最新記録:": "Latest:", "読み込み中...": "Loading...", "記録なし": "No records", "メインメニュー": "Main menu", "📝 今日の記録": "📝 Today", "📊 推移グラフ": "📊 Trends", "📋 記録一覧・データ管理": "📋 Records & Data", "日々の血圧と服薬を記録できます": "Record your daily blood pressure and medication", "データはこの端末のブラウザ内だけに保存され、外部へ送信されません。ときどきバックアップを保存してください。": "Data is stored only in this device's browser and is never sent anywhere. Please save a backup from time to time.", "新しい測定を記録する": "Record a new reading", "⏱ 現在時刻に合わせる": "⏱ Set to now", "編集をキャンセル": "Cancel editing", "測定日": "Date", "測定時間": "Time", "時間帯区分": "Time of day", "朝": "Morning", "昼": "Noon", "夜": "Night", "血圧・脈拍の数値": "Blood pressure & pulse", "数値を入力すると判定が表示されます": "A rating appears when you enter values", "最高血圧（上）": "Systolic (SYS)", "最低血圧（下）": "Diastolic (DIA)", "脈拍": "Pulse", "回/分（任意）": "bpm (optional)", "例: 128": "e.g. 128", "例: 80": "e.g. 80", "例: 65": "e.g. 65", "服薬の有無": "Medication taken?", "薬を選択すると自動的に「服薬あり」になります": "Choosing a medicine sets \"Taken\" automatically", "💊 服薬あり": "💊 Taken", "なし": "None", "選択中の薬（複数選択可）": "Selected medicines (multiple allowed)", "下のボタンから薬を選ぶか、薬名を入力して追加してください": "Pick from the buttons below or type a medicine name", "よく使う薬（タップで選択 / 解除、×で削除）": "Frequent medicines (tap to select / deselect, × to delete)", "プリセットをすべてクリア": "Clear all presets", "新しい薬名を追加（複数種類登録できます）": "Add a new medicine (you can register several)", "例: 薬の名前と用量 など": "e.g. medicine name and dose", "候補ボタンにも保存": "Also save as button", "＋ 薬を追加": "+ Add medicine", "体調・生活メモ（任意）": "Condition / notes (optional)", "例: 睡眠不足、旅行中 など": "e.g. slept badly, traveling", "✓ この内容で記録を保存する": "✓ Save this reading", "直近の記録（最新5件）": "Recent readings (latest 5)", "すべての記録を見る →": "See all records →", "まだ記録がありません。": "No records yet.", "服薬なし": "No medication", "血圧・脈拍の推移グラフ": "Blood pressure & pulse trends", "家庭血圧の基準目安（上 135 / 下 85 mmHg）を破線で表示しています": "Dashed lines show the home BP guideline (SYS 135 / DIA 85 mmHg)", "表示期間": "Period", "直近 14日間": "Last 14 days", "直近 30日間": "Last 30 days", "直近 90日間": "Last 90 days", "全期間": "All time", "月別指定...": "By month...", "月指定": "Month", "時間帯絞り込み": "Time of day", "時間帯: すべて": "Time of day: all", "朝のみ": "Morning only", "昼のみ": "Noon only", "夜のみ": "Night only", "平均 最高血圧（上）": "Avg systolic (SYS)", "平均 最低血圧（下）": "Avg diastolic (DIA)", "平均 脈拍": "Avg pulse", "回/分": "bpm", "/分": "/min", "期間内の服薬率": "Medication rate", "服薬あり": "Taken", "グラフ上の点に触れると詳細が表示されます": "Touch a point on the chart for details", "該当する期間のデータがありません": "No data for this period", "データの書き出し・バックアップ管理": "Export & backup", "診察時の持参やパソコン保存用に、いつでもエクセル(CSV)形式で出力できます": "Export to Excel (CSV) anytime to bring to appointments or save on a computer", "📄 CSVを読み込む（追加・マージ）": "📄 Import CSV (add / merge)", "📥 エクセル用 CSV出力": "📥 Export CSV for Excel", "💾 バックアップ保存 (JSON)": "💾 Save backup (JSON)", "📂 JSONファイルから復元": "📂 Restore from JSON file", "月で絞り込み": "Filter by month", "すべての年月": "All months", "服薬で絞り込み": "Filter by medication", "服薬: すべて": "Medication: all", "服薬ありのみ": "Taken only", "服薬なしのみ": "Not taken only", "薬名・メモで検索...": "Search medicine / notes...", "前へ": "Prev", "次へ": "Next", "日付": "Date", "時間・区分": "Time", "血圧 (上 / 下)": "BP (SYS / DIA)", "服薬・薬名": "Medication", "メモ": "Notes", "操作": "Actions", "編集": "Edit", "削除": "Delete", "条件に一致する記録が見つかりません": "No matching records", "← Back（戻る）": "← Back", "🖨️ Print / PDF（印刷）": "🖨️ Print / PDF", "血圧・服薬記録帳 — データはお使いの端末のブラウザ内に自動保存されます": "Blood Pressure & Medication Log — data is saved automatically in this device's browser", "II度〜III度高血圧（高め）": "Grade II–III hypertension (high)", "I度高血圧（家庭血圧基準超え）": "Grade I hypertension (above home BP standard)", "高値血圧（やや高め）": "Elevated blood pressure", "正常高値血圧": "High-normal blood pressure", "正常血圧（良好）": "Normal blood pressure (good)", "ブラウザの保存容量がいっぱいです。JSONバックアップをお勧めします。": "Browser storage is full. Please save a JSON backup.", "記録の削除": "Delete record", "記録を削除しました": "Record deleted", "記録を更新しました": "Record updated", "血圧と服薬を記録しました！": "Reading saved!", "✓ 編集内容を上書き保存する": "✓ Save changes", "編集をキャンセルしました": "Editing cancelled", "薬の候補を削除": "Remove medicine from list", "薬の候補": "Medicine list", "初期プリセットに戻しますか？": "Restore the default presets?", "プリセットをすべてクリアしますか？": "Clear all presets?", "日付・時間・最高血圧・最低血圧を入力してください": "Please enter date, time, systolic and diastolic", "最高血圧が最低血圧以下です": "Systolic is not higher than diastolic", "30未満または300超の数値があります": "A value is below 30 or above 300", "入力内容の確認": "Check your entry", "エクセル用CSVファイルをダウンロードしました": "CSV file downloaded", "バックアップJSONファイルを保存しました": "Backup JSON file saved", "列の見出しを確認してください（日付・時間帯・最高血圧・最低血圧）": "Please check the column headers (date, time of day, systolic, diastolic)", "同じ日付・時間帯の記録があります": "Records already exist for the same date and time of day", "上書きする": "Overwrite", "重複はスキップ": "Skip duplicates", "CSVの読み込み": "Import CSV", "追加する": "Add", "CSVを読み込めませんでした": "Could not read the CSV", "バックアップデータの復元": "Restore backup", "ファイルの読み込みに失敗しました。正しいJSONファイルを選択してください。": "Failed to read the file. Please choose a valid JSON file.", "血圧:": "BP:", "脈拍:": "Pulse:", "服薬:": "Medication:", "あり": "Yes"};
+  const R = [["^全 ([\\d,]+) 件$", "All $1 records"], ["^表示中: ([\\d,]+) 件$", "Showing: $1"], ["^(\\/ )?脈拍 (\\d+)$", "$1Pulse $2"], ["^(朝|昼|夜) (\\d\\d:\\d\\d)$", "SLOT"], ["^(\\d{4})年$", "$1"], ["^(\\d{4})年\\s*(\\d{1,2})月$", "MON"], ["^(\\d{1,2})月$", "MONTH"], ["^(.*?%) ?\\((\\d+)\\/(\\d+)回\\)$", "$1 ($2/$3)"], ["^(.+)\\/分$", "$1 bpm"], ["^記録を編集する（(.+)）$", "Editing record ($1)"], ["^「(.+)」を候補から削除しますか？過去の記録は消えません。$", "Remove \"$1\" from the list? Past records are kept."], ["^(.+)を解除$", "Deselect $1"], ["^(.+)を候補から削除$", "Remove $1 from list"], ["^(\\S+) (\\S+)（(\\d+)\\/(\\d+) mmHg）の記録を削除してもよろしいですか？$", "Delete the record of $1 $2 ($3/$4 mmHg)?"], ["^内容の違う重複が (\\d+) 件、新規が (\\d+) 件あります。重複はどうしますか？$", "$1 conflicting duplicates and $2 new records. What should be done with the duplicates?"], ["^新規 (\\d+) 件を追加しますか？$", "Add $1 new records?"], ["^追加 (\\d+) 件／上書き (\\d+) 件／読めない行 (\\d+) 件$", "Added $1 / Overwritten $2 / Unreadable rows $3"], ["^「(.+)」を追加しました$", "Added \"$1\""], ["^(.+)。このまま保存しますか？$", "CHK"], ["^選択したJSONファイル（(\\d+) 件）を現在のデータと統合（重複除外）しますか？$", "Merge the selected JSON file ($1 records) into the current data (duplicates excluded)?"], ["^(\\d+) 件のデータを読み込みました$", "Imported $1 records"]].map(([p, t]) => [new RegExp(p), t]);
+  const MON = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const JP = /[ぁ-んァ-ヶ一-龠]/;
+  const lang = localStorage.getItem('bp_lang_v1') || 'ja';
+  function tr(s) {
+    const k = s.replace(/\s+/g, ' ').trim();
+    if (D[k]) return D[k];
+    for (const [re, to] of R) {
+      const m = k.match(re);
+      if (!m) continue;
+      if (to === 'MON') return MON[+m[2]] + ' ' + m[1];
+      if (to === 'MONTH') return MON[+m[1]];
+      if (to === 'SLOT') return ({ '朝': 'Morning', '昼': 'Noon', '夜': 'Night' })[m[1]] + ' ' + m[2];
+      if (to === 'CHK') return m[1].split('。').map((x) => D[x] || x).join('. ') + '. Save anyway?';
+      return jpWords(k.replace(re, to));
+    }
+    const pre = k.match(/^(\+ |📝 )(.+)$/);
+    if (pre && typeof EN_WORDS !== 'undefined' && EN_WORDS[pre[2]]) return pre[1] + EN_WORDS[pre[2]];
+    const last = k.match(/^(\S+) \((朝|昼|夜)\) (.*?)(?: \/ 脈拍 (\d+))?$/);
+    if (last) return last[1] + ' (' + ({ '朝': 'Morning', '昼': 'Noon', '夜': 'Night' })[last[2]] + ') ' + last[3] + (last[4] ? ' / Pulse ' + last[4] : '');
+    return (typeof EN_WORDS !== 'undefined' && EN_WORDS[k]) || null;
+  }
+  function jpWords(s) {
+    if (!JP.test(s) || typeof EN_WORDS === 'undefined') return s;
+    Object.keys(EN_WORDS).forEach((w) => { s = s.split(w).join(EN_WORDS[w]); });
+    return s;
+  }
+  function doText(n) {
+    const v = n.nodeValue;
+    if (!JP.test(v) || /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode ? n.parentNode.nodeName : 'SCRIPT')) return;
+    const e = tr(v);
+    if (e !== null) n.nodeValue = v.match(/^\s*/)[0] + e + v.match(/\s*$/)[0];
+  }
+  function doAttr(el) {
+    ['placeholder', 'aria-label', 'title'].forEach((a) => {
+      const v = el.getAttribute && el.getAttribute(a);
+      if (v && JP.test(v)) { const e = tr(v); if (e !== null) el.setAttribute(a, e); }
+    });
+  }
+  function walk(root) {
+    if (root.nodeType === 3) return doText(root);
+    if (root.nodeType !== 1) return;
+    doAttr(root);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) n.nodeType === 3 ? doText(n) : doAttr(n);
+  }
+  const btn = document.getElementById('btn-lang');
+  [btn, document.getElementById('btn-doctor')].forEach((b) => { b.style.whiteSpace = 'nowrap'; b.style.flexShrink = '0'; });
+  btn.parentElement.style.flexWrap = 'wrap';
+  btn.textContent = lang === 'en' ? '日本語' : 'English';
+  btn.addEventListener('click', () => {
+    localStorage.setItem('bp_lang_v1', lang === 'en' ? 'ja' : 'en');
+    location.reload();
+  });
+  if (lang !== 'en') return;
+  document.documentElement.lang = 'en';
+  document.title = 'Blood Pressure & Medication Log';
+  walk(document.body);
+  new MutationObserver((ms) => ms.forEach((m) => {
+    if (m.type === 'characterData') doText(m.target);
+    else if (m.type === 'attributes') doAttr(m.target);
+    else m.addedNodes.forEach(walk);
+  })).observe(document.body, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['placeholder', 'aria-label', 'title'] });
+})();
+</script>
 <script>
   if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker.register('sw.js');
 </script>
